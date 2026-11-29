@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 
+import { SiteChrome } from "@/components/layout/site-chrome";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { site } from "@/content/site";
@@ -18,7 +19,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const defaultTitle = "Obscura Studios — Independent Game Studio";
+const defaultTitle = "Obscura Studios™ — Independent Horror Studio";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -30,8 +31,9 @@ export const metadata: Metadata = {
   applicationName: site.name,
   category: "games",
   keywords: [
+    "Obscura Studios™",
     "Obscura Studios",
-    "independent game studio",
+    "independent horror studio",
     "indie horror games",
     "NOT TO LOVE",
     "atmospheric horror",
@@ -52,7 +54,7 @@ export const metadata: Metadata = {
         url: "/branding/og-obscura.png",
         width: 1200,
         height: 630,
-        alt: "Obscura Studios — We create worlds that stay with you.",
+        alt: "Obscura Studios™ — Independent horror studio.",
       },
     ],
   },
@@ -110,11 +112,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <SiteHeader />
-        <main id="main" className="flex-1">
+        <SiteChrome header={<SiteHeader />} footer={<SiteFooter />}>
           {children}
-        </main>
-        <SiteFooter />
+        </SiteChrome>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

@@ -65,7 +65,7 @@ export function Hero() {
         animate="visible"
       >
         <motion.p variants={fade} className="eyebrow">
-          Independent game studio
+          Independent horror studio
         </motion.p>
 
         <h1 className="display-hero mt-8 text-paper">
@@ -77,6 +77,12 @@ export function Hero() {
           <span className="block overflow-hidden pb-2">
             <motion.span variants={line} className="block">
               STUDIOS
+              <span
+                aria-hidden="true"
+                className="ml-[0.08em] align-top text-[0.16em] font-normal tracking-normal text-paper/60"
+              >
+                ™
+              </span>
             </motion.span>
           </span>
         </h1>
@@ -92,8 +98,8 @@ export function Hero() {
             variants={fade}
             className="max-w-sm text-sm leading-relaxed text-muted md:col-span-4 md:col-start-9"
           >
-            An independent studio building atmospheric, first-person games
-            about the things waiting in ordinary places.
+            An independent horror studio building small, atmospheric,
+            first-person games about the things waiting in ordinary houses.
           </motion.p>
         </div>
 
@@ -121,8 +127,8 @@ export function Hero() {
         transition={{ delay: 0.9, duration: 0.8 }}
       >
         <div className="flex flex-col gap-3 border-t border-line pt-5 font-display text-[9px] uppercase tracking-[0.2em] text-muted sm:flex-row sm:items-center sm:justify-between">
-          <span>Independent game studio</span>
-          <span className="hidden sm:inline">Debut release — NOT TO LOVE</span>
+          <span>Independent horror studio</span>
+          <span className="hidden sm:inline">NOT TO LOVE is out now</span>
           <span>Windows · macOS · Linux</span>
         </div>
       </motion.div>

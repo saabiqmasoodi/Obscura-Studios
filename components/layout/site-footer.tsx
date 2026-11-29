@@ -145,7 +145,7 @@ export async function SiteFooter() {
             © {year} {site.name}. All rights reserved.
           </p>
           <p className="font-display text-[9px] uppercase tracking-[0.2em] text-muted/70">
-            Independent game studio
+            Independent horror studio
           </p>
         </div>
       </div>

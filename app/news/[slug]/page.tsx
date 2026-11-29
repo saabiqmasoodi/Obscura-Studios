@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { ActionLink } from "@/components/ui/action-link";
-import { getNewsEntry, news } from "@/content/news";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/format";
 import { defaultOgImage, defaultTwitterImage } from "@/lib/metadata";
+import { getPublishedPost, getPublishedPosts } from "@/lib/posts";
 import type { NewsEntry } from "@/types";
 
 interface NewsPageParams {
@@ -16,16 +17,20 @@ interface NewsPageParams {
 }
 
 export function generateStaticParams() {
-  return news.map((entry) => ({ slug: entry.slug }));
+  return getPublishedPosts().map((entry) => ({ slug: entry.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: NewsPageParams): Promise<Metadata> {
   const { slug } = await params;
-  const entry = getNewsEntry(slug);
+  const entry = getPublishedPost(slug);
 
   if (!entry) return { title: "Update not found" };
+
+  const images = entry.coverImage
+    ? [{ url: entry.coverImage, alt: entry.title }]
+    : [defaultOgImage];
 
   return {
     title: entry.title,
@@ -39,13 +44,13 @@ export async function generateMetadata({
       description: entry.excerpt,
       url: `/news/${entry.slug}`,
       publishedTime: entry.date,
-      images: [defaultOgImage],
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title: `${entry.title} — ${site.name}`,
       description: entry.excerpt,
-      images: [defaultTwitterImage],
+      images: entry.coverImage ? [entry.coverImage] : [defaultTwitterImage],
     },
   };
 }
@@ -60,7 +65,7 @@ export default function NewsDetailPage({ params }: NewsPageParams) {
 
 async function NewsDetail({ params }: NewsPageParams) {
   const { slug } = await params;
-  const entry = getNewsEntry(slug);
+  const entry = getPublishedPost(slug);
 
   if (!entry) notFound();
 
@@ -97,6 +102,19 @@ async function NewsDetail({ params }: NewsPageParams) {
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
             {entry.excerpt}
           </p>
+
+          {entry.coverImage ? (
+            <div className="relative mt-8 aspect-[16/9] w-full max-w-4xl overflow-hidden border border-line">
+              <Image
+                src={entry.coverImage}
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 1024px) 56rem, 100vw"
+                className="object-cover"
+              />
+            </div>
+          ) : null}
         </div>
       </header>
 
@@ -212,6 +230,9 @@ function NewsStructuredData({ entry }: { entry: NewsEntry }) {
     description: entry.excerpt,
     datePublished: entry.date,
     dateModified: entry.date,
+    ...(entry.coverImage
+      ? { image: [`${site.url}${entry.coverImage}`] }
+      : {}),
     author: {
       "@type": "Organization",
       name: site.name,

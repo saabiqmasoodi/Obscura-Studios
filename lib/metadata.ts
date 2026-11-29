@@ -13,7 +13,7 @@ export const defaultOgImage = {
   url: "/branding/og-obscura.png",
   width: 1200,
   height: 630,
-  alt: "Obscura Studios — We create worlds that stay with you.",
+  alt: "Obscura Studios™ — Independent horror studio.",
 };
 
 interface PageOpenGraph {

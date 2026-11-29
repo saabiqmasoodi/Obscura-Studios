@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 
-import { news } from "@/content/news";
 import { site } from "@/content/site";
 import { getGames } from "@/lib/itch";
+import { getPublishedPosts } from "@/lib/posts";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const games = await getGames();
@@ -23,11 +23,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     images: game.cover ? [game.cover] : undefined,
   }));
 
-  const newsRoutes: MetadataRoute.Sitemap = news.map((entry) => ({
+  const newsRoutes: MetadataRoute.Sitemap = getPublishedPosts().map((entry) => ({
     url: `${site.url}/news/${entry.slug}`,
     lastModified: new Date(entry.date),
     changeFrequency: "yearly",
     priority: 0.5,
+    ...(entry.coverImage ? { images: [entry.coverImage] } : {}),
   }));
 
   return [...staticRoutes, ...gameRoutes, ...newsRoutes];

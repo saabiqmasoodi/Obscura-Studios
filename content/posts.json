@@ -1,0 +1,48 @@
+{
+  "posts": [
+    {
+      "slug": "not-to-love-secret-ending-coming-soon",
+      "title": "NOT TO LOVE secret ending coming soon",
+      "excerpt": "A secret ending for NOT TO LOVE is in development, arriving alongside fixes for major bugs.",
+      "date": "2026-11-29",
+      "category": "Studio",
+      "gameSlug": "not-to-love",
+      "coverImage": "/uploads/not-to-love-secret-ending-coming-soon-mx1rp8nq-tq2jsk.png",
+      "body": "The secret ending for NOT TO LOVE is currently in development. This upcoming update will introduce a new ending that reveals more about the mysterious story behind the game.\r\n\r\nAlong with the secret ending, we are also fixing major bugs to improve your gameplay experience.\r\n\r\nStay tuned for more updates from Obscura Studios™. The secret ending is coming soon!",
+      "published": true,
+      "updatedAt": "2026-11-29T11:40:20.631Z"
+    },
+    {
+      "slug": "not-to-love-is-out-now",
+      "title": "NOT TO LOVE is out now",
+      "excerpt": "Our debut first-person horror story is available on itch.io for Windows, macOS, and Linux.",
+      "date": "2026-11-23",
+      "category": "Release",
+      "gameSlug": "not-to-love",
+      "published": true,
+      "updatedAt": "2026-11-23T00:00:00.000Z",
+      "body": "Something is waiting in the dark. NOT TO LOVE is our first release: a short, atmospheric basement horror story about a noise from below and a door that closes behind you.\n\nExplore the shadows, solve puzzles, and complete your objectives. You are not alone in the dark.\n\n## Available now\n\nThe game is available on itch.io for Windows, macOS, and Linux for $1. Headphones recommended.\n\n[Play NOT TO LOVE on itch.io](https://obscurastudios.itch.io/the-basement)"
+    },
+    {
+      "slug": "not-to-love-official-trailer",
+      "title": "The official NOT TO LOVE trailer is here",
+      "excerpt": "A first full look at the house, the dark, and the thing waiting at the bottom of the stairs.",
+      "date": "2026-11-22",
+      "category": "Trailer",
+      "gameSlug": "not-to-love",
+      "published": true,
+      "updatedAt": "2026-11-22T00:00:00.000Z",
+      "body": "The official trailer for NOT TO LOVE is live on the Obscura Studios™ YouTube channel.\n\nIt is the clearest look yet at the basement — and at what the dark has been keeping from you.\n\n[Watch the trailer on YouTube](https://www.youtube.com/watch?v=gD9-l5ZBbe0)\n\n[View the game page](/games/not-to-love)"
+    },
+    {
+      "slug": "obscura-studios-online",
+      "title": "Obscura Studios™ has a home online",
+      "excerpt": "A permanent place for our games, trailers, and the things we are building next.",
+      "date": "2026-11-25",
+      "category": "Studio",
+      "published": true,
+      "updatedAt": "2026-11-25T00:00:00.000Z",
+      "body": "The official Obscura Studios™ website is live. It is a single, quiet place for the studio's releases, updates, and future projects.\n\nThe games section is connected to our itch.io profile, so new releases will appear here as they are published. Trailers and recent videos come from the studio's YouTube channel.\n\n[Explore the games](/games)\n\n[Subscribe on YouTube](https://www.youtube.com/@obscuragamesh?sub_confirmation=1)"
+    }
+  ]
+}

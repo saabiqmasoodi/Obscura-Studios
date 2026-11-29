@@ -11,12 +11,12 @@ import { pageOpenGraph } from "@/lib/metadata";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Obscura Studios is an independent game development studio creating atmospheric, first-person experiences about the things waiting in ordinary places.",
+    "Obscura Studios™ is an independent horror studio. Small, atmospheric, first-person games about the things waiting in ordinary houses.",
   alternates: { canonical: "/about" },
   openGraph: pageOpenGraph({
     title: `About — ${site.name}`,
     description:
-      "An independent game development studio creating atmospheric, first-person experiences about the things waiting in ordinary places.",
+      "An independent horror studio making small, atmospheric, first-person games about the things waiting in ordinary houses.",
     url: "/about",
   }),
 };
@@ -55,9 +55,9 @@ export default function AboutPage() {
               <span className="font-display text-[10px] font-medium tracking-[0.22em] text-crimson-soft">
                 About
               </span>
-              <span className="eyebrow">Obscura Studios</span>
+              <span className="eyebrow">{site.name}</span>
             </div>
-            <span className="eyebrow">Independent game studio</span>
+            <span className="eyebrow">Independent horror studio</span>
           </div>
 
           <h1 className="mt-8 max-w-5xl text-balance font-display text-[clamp(3rem,8vw,7rem)] font-medium leading-[0.88] tracking-[-0.055em] text-paper">
@@ -65,10 +65,10 @@ export default function AboutPage() {
           </h1>
 
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-            Obscura Studios is an independent game development studio focused on
-            creating memorable interactive experiences. From unsettling worlds
-            to unexpected stories, every project begins with an idea worth
-            exploring.
+            Obscura Studios™ is an independent horror studio making small,
+            atmospheric, first-person games about the things waiting in ordinary
+            houses. From unsettling worlds to unexpected stories, every project
+            begins with an idea worth exploring.
           </p>
         </div>
       </section>
@@ -77,8 +77,8 @@ export default function AboutPage() {
         <div className="container-editorial">
           <AboutRow index="01" label="Identity">
             <p className="text-balance font-display text-2xl font-medium leading-[1.2] tracking-[-0.03em] text-paper md:text-3xl">
-              We make small, atmospheric games about the things waiting in
-              ordinary places.
+              We make small, atmospheric, first-person games about the things
+              waiting in ordinary houses.
             </p>
             <p className="mt-6 text-base leading-relaxed text-muted">
               Our work begins with a place, a sound, or a question that will not
@@ -122,7 +122,8 @@ export default function AboutPage() {
             </p>
             <p className="mt-6 text-base leading-relaxed text-muted">
               Our debut release, <span className="text-paper">NOT TO LOVE</span>,
-              is available on itch.io for Windows, macOS, and Linux.
+              is available on itch.io for Windows, macOS, and Linux — a basement
+              that does not want you to leave.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <ActionLink href="/games/not-to-love" variant="secondary">

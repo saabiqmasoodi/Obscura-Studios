@@ -6,11 +6,12 @@
  */
 
 export const site = {
-  name: "Obscura Studios",
+  name: "Obscura Studios™",
+  legalName: "Obscura Studios",
   shortName: "Obscura",
   tagline: "We create worlds that stay with you.",
   description:
-    "Obscura Studios is an independent game development studio creating atmospheric, first-person experiences about the things waiting in ordinary places.",
+    "Obscura Studios™ is an independent horror studio. Small, atmospheric, first-person games about the things waiting in ordinary houses.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
     /\/$/,
     "",
@@ -25,7 +26,7 @@ export const site = {
 
   youtube: {
     main: {
-      label: "Obscura Studios",
+      label: "Obscura Studios™",
       handle: "@obscuragamesh",
       url: "https://www.youtube.com/@obscuragamesh",
       channelId: "UC1sda0FWfPXZOSKmnD5hI4A",

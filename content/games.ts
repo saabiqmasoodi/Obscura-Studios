@@ -13,7 +13,7 @@ import type { GameOverride } from "@/types";
 export const gameOverrides: Record<string, GameOverride> = {
   "the-basement": {
     slug: "not-to-love",
-    genre: "Survival Horror",
+    genre: "Survival",
     trailerId: "gD9-l5ZBbe0",
     cover:
       "https://img.itch.zone/aW1nLzMyNzk5NDkxLnBuZw==/original/Crqwqq.png",

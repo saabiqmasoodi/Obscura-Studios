@@ -1,29 +1,30 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { ActionLink } from "@/components/ui/action-link";
 import { Reveal } from "@/components/ui/reveal";
-import { news } from "@/content/news";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/format";
 import { pageOpenGraph } from "@/lib/metadata";
+import { getPublishedPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "News",
   description:
-    "Releases, trailers, and studio updates from Obscura Studios.",
+    "Releases, trailers, and studio updates from Obscura Studios™.",
   alternates: { canonical: "/news" },
   openGraph: pageOpenGraph({
     title: `News — ${site.name}`,
     description:
-      "Releases, trailers, and studio updates from Obscura Studios.",
+      "Releases, trailers, and studio updates from Obscura Studios™.",
     url: "/news",
   }),
 };
 
 export default function NewsPage() {
-  const sorted = [...news].sort((a, b) => (a.date < b.date ? 1 : -1));
+  const sorted = getPublishedPosts();
   const [lead, ...rest] = sorted;
 
   return (
@@ -77,6 +78,18 @@ export default function NewsPage() {
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
                 {lead.excerpt}
               </p>
+
+              {lead.coverImage ? (
+                <div className="relative mt-7 aspect-[16/9] w-full max-w-3xl overflow-hidden border border-line">
+                  <Image
+                    src={lead.coverImage}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 48rem, 100vw"
+                    className="object-cover transition-transform duration-700 ease-cinema group-hover:scale-[1.02]"
+                  />
+                </div>
+              ) : null}
 
               <span className="mt-7 inline-flex items-center gap-2 font-display text-[10px] uppercase tracking-[0.2em] text-paper">
                 Read update

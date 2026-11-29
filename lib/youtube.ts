@@ -76,7 +76,7 @@ function parseFeed(xml: string): YouTubeVideo[] {
 
 export async function getYouTubeData(): Promise<YouTubeData> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("minutes");
   cacheTag("youtube");
 
   const channel = site.youtube.main;

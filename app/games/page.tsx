@@ -9,12 +9,12 @@ import { pageOpenGraph } from "@/lib/metadata";
 export const metadata: Metadata = {
   title: "Games",
   description:
-    "The Obscura Studios catalogue: atmospheric, first-person games about the things waiting in ordinary places.",
+    "The Obscura Studios™ catalogue: small, atmospheric, first-person horror games about the things waiting in ordinary houses.",
   alternates: { canonical: "/games" },
   openGraph: pageOpenGraph({
     title: `Games — ${site.name}`,
     description:
-      "The Obscura Studios catalogue: atmospheric, first-person games about the things waiting in ordinary places.",
+      "The Obscura Studios™ catalogue: small, atmospheric, first-person horror games about the things waiting in ordinary houses.",
     url: "/games",
   }),
 };
@@ -44,8 +44,9 @@ export default async function GamesPage() {
           </h1>
 
           <p className="mt-8 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-            Atmospheric, first-person experiences about the things waiting in
-            ordinary places. Every release is available through itch.io.
+            Small, atmospheric, first-person horror games about the things
+            waiting in ordinary houses. Every release is available through
+            itch.io.
           </p>
         </div>
       </section>
@@ -72,7 +73,7 @@ export default async function GamesPage() {
             </p>
             <div className="flex flex-wrap gap-3">
               <ActionLink href={site.itch.profileUrl} external variant="secondary">
-                Obscura on itch.io
+                Obscura Studios™ on itch.io
               </ActionLink>
               <ActionLink href={site.youtube.main.url} external variant="secondary">
                 YouTube

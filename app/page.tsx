@@ -6,8 +6,8 @@ import { Hero } from "@/components/home/hero";
 import { LatestNews } from "@/components/home/latest-news";
 import { StudioIntro } from "@/components/home/studio-intro";
 import { YouTubeSection } from "@/components/home/youtube-section";
-import { getLatestNews } from "@/content/news";
 import { getFeaturedGame, getGames } from "@/lib/itch";
+import { getLatestPosts } from "@/lib/posts";
 import { getYouTubeData } from "@/lib/youtube";
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default async function HomePage() {
     getYouTubeData(),
   ]);
 
-  const latestNews = getLatestNews(3);
+  const latestNews = getLatestPosts(3);
 
   return (
     <>

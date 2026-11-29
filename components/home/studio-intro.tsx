@@ -1,5 +1,6 @@
 import { ActionLink } from "@/components/ui/action-link";
 import { Reveal } from "@/components/ui/reveal";
+import { site } from "@/content/site";
 
 export function StudioIntro() {
   return (
@@ -17,13 +18,13 @@ export function StudioIntro() {
 
           <Reveal className="md:col-span-8 md:col-start-5">
             <p className="text-balance font-display text-2xl font-medium leading-[1.16] tracking-[-0.03em] text-paper md:text-4xl">
-              Obscura Studios is an independent game development studio focused
-              on creating memorable interactive experiences.
+              {site.name} is an independent horror studio focused on creating
+              memorable interactive experiences.
             </p>
             <p className="mt-8 max-w-xl text-base leading-relaxed text-muted">
               From unsettling worlds to unexpected stories, every project
-              begins with an idea worth exploring. We build small, atmospheric
-              games about the things waiting in ordinary places.
+              begins with an idea worth exploring. We build small, atmospheric,
+              first-person games about the things waiting in ordinary houses.
             </p>
             <ActionLink
               href="/about"

@@ -259,7 +259,7 @@ export function SiteHeader() {
               ) : null}
 
               <p className="mt-5 font-display text-[9px] uppercase tracking-[0.24em] text-muted/70">
-                Independent game studio
+                Independent horror studio
               </p>
             </motion.div>
           </motion.div>

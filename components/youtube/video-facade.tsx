@@ -15,7 +15,7 @@ interface VideoFacadeProps {
 export function VideoFacade({ video, className }: VideoFacadeProps) {
   const [active, setActive] = useState(false);
   const [thumbnail, setThumbnail] = useState(
-    `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`,
+    `/api/youtube-thumbnail/${video.id}`,
   );
 
   return (
@@ -46,6 +46,7 @@ export function VideoFacade({ video, className }: VideoFacadeProps) {
             fill
             sizes="(max-width: 1024px) 100vw, 66vw"
             quality={90}
+            unoptimized
             onError={() => setThumbnail(video.thumbnail)}
             className="object-cover opacity-80 transition duration-700 ease-cinema group-hover:scale-[1.02] group-hover:opacity-100"
           />

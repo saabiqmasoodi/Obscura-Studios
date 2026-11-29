@@ -18,11 +18,12 @@ export function VideoRow({ video }: VideoRowProps) {
     >
       <span className="relative aspect-video w-28 shrink-0 overflow-hidden bg-elevated sm:w-32">
         <Image
-          src={video.thumbnail}
+          src={`/api/youtube-thumbnail/${video.id}?quality=hq`}
           alt=""
           fill
           sizes="128px"
           quality={75}
+          unoptimized
           className="object-cover opacity-80 transition duration-500 group-hover:scale-[1.04] group-hover:opacity-100"
         />
       </span>

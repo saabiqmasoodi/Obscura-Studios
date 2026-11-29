@@ -53,6 +53,19 @@ export type NewsBlock =
   | { type: "quote"; text: string }
   | { type: "link"; label: string; href: string; external?: boolean };
 
+export interface PostRecord {
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  category: NewsCategory;
+  gameSlug?: string;
+  coverImage?: string;
+  body: string;
+  published: boolean;
+  updatedAt?: string;
+}
+
 export interface NewsEntry {
   slug: string;
   title: string;
@@ -60,6 +73,7 @@ export interface NewsEntry {
   date: string;
   category: NewsCategory;
   gameSlug?: string;
+  coverImage?: string;
   body: NewsBlock[];
 }
 

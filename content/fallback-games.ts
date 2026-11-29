@@ -33,7 +33,7 @@ export const fallbackGames: Game[] = [
     ],
     itchUrl: "https://obscurastudios.itch.io/the-basement",
     trailerId: "gD9-l5ZBbe0",
-    genre: "Survival Horror",
+    genre: "Survival",
     platforms: ["Windows", "macOS", "Linux"],
     tags: [
       "Atmospheric",
