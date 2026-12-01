@@ -206,6 +206,18 @@ Then `npm run build && npm start`, or deploy to Vercel. The site is fully static
 where possible; only the API routes, admin panel, and on-demand revalidation
 need a server.
 
+### Vercel checklist
+
+1. Import the GitHub repo as a Vercel project.
+2. Add the variables above under **Settings → Environment Variables**
+   (Production). `NEXT_PUBLIC_SITE_URL` must be the exact production domain,
+   and `GITHUB_TOKEN` needs **Contents: Read and write** on the repo.
+3. Redeploy so the new variables are baked into the build.
+4. Open `https://your-domain.com/admin/access?token=$ADMIN_ACCESS_TOKEN` once.
+
+If `GITHUB_TOKEN` is missing, the admin still opens but saving is disabled,
+because Vercel's filesystem is read-only.
+
 ## Structure
 
 ```
