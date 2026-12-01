@@ -64,8 +64,10 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
             Posts.
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
-            Publish updates to the news page. Everything here is private to
-            this browser session.
+            This is the private studio dashboard. Create, edit, publish, or
+            delete news posts here — every published post appears on the public
+            News page. Access lasts only for this browser session; use{" "}
+            <span className="text-paper">Lock</span> when you are finished.
           </p>
         </div>
 
