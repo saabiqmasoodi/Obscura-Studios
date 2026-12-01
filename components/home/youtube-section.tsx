@@ -5,7 +5,6 @@ import { YouTubeIcon } from "@/components/brand/youtube-icon";
 import { ActionLink } from "@/components/ui/action-link";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { VideoFacade } from "@/components/youtube/video-facade";
-import { VideoRow } from "@/components/youtube/video-row";
 import { secondaryChannel } from "@/content/site";
 import type { YouTubeData } from "@/types";
 
@@ -15,9 +14,6 @@ interface YouTubeSectionProps {
 
 export function YouTubeSection({ data }: YouTubeSectionProps) {
   const { channel, featured } = data;
-  const recent = data.videos
-    .filter((video) => video.id !== featured?.id)
-    .slice(0, 2);
 
   return (
     <section className="py-20 md:py-28">
@@ -26,7 +22,7 @@ export function YouTubeSection({ data }: YouTubeSectionProps) {
           index="04"
           eyebrow="Watch"
           title="See the worlds move."
-          description="Trailers, teasers and updates from the studio channel."
+          description="The official trailer for NOT TO LOVE, straight from the studio channel."
           action={
             <ActionLink
               href={channel.url}
@@ -101,14 +97,6 @@ export function YouTubeSection({ data }: YouTubeSectionProps) {
                 <p className="text-sm text-muted">No videos published yet.</p>
               </div>
             )}
-
-            {recent.length > 0 ? (
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                {recent.map((video) => (
-                  <VideoRow key={video.id} video={video} />
-                ))}
-              </div>
-            ) : null}
           </div>
         </div>
       </div>

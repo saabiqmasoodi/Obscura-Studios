@@ -39,6 +39,17 @@ export const site = {
     },
 
     /**
+     * The one video shown on the home page.
+     *
+     * Pinned by ID so a newer upload or announcement never replaces the
+     * official trailer. Edit `title` to control the label under the player.
+     */
+    featured: {
+      id: "gD9-l5ZBbe0",
+      title: "NOT TO LOVE — Official Trailer",
+    },
+
+    /**
      * Secondary / creator channel.
      *
      * The brief asks for a second channel button. Add its real URL here and

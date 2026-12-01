@@ -74,6 +74,15 @@ function parseFeed(xml: string): YouTubeVideo[] {
     );
 }
 
+function pickFeatured(videos: YouTubeVideo[]): YouTubeVideo | null {
+  const { id, title } = site.youtube.featured;
+  const pinned = videos.find((video) => video.id === id);
+
+  if (pinned) return { ...pinned, title };
+
+  return videos.find((video) => !video.isShort) ?? videos[0] ?? null;
+}
+
 export async function getYouTubeData(): Promise<YouTubeData> {
   "use cache";
   cacheLife("minutes");
@@ -101,7 +110,7 @@ export async function getYouTubeData(): Promise<YouTubeData> {
     return {
       channel,
       videos,
-      featured: videos.find((video) => !video.isShort) ?? videos[0] ?? null,
+      featured: pickFeatured(videos),
       source: "rss",
     };
   } catch (error) {
@@ -115,7 +124,7 @@ export async function getYouTubeData(): Promise<YouTubeData> {
     return {
       channel,
       videos: fallbackVideos,
-      featured: fallbackVideos[0],
+      featured: pickFeatured(fallbackVideos),
       source: "fallback",
     };
   }

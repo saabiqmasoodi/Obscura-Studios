@@ -111,12 +111,14 @@ The studio channel is resolved from its RSS feed:
 https://www.youtube.com/feeds/videos.xml?channel_id=UC1sda0FWfPXZOSKmnD5hI4A
 ```
 
-The feed supplies titles, dates, thumbnails and descriptions. New uploads appear
-automatically. Because YouTube keeps the same thumbnail URL when artwork
-changes, thumbnails are served through `/api/youtube-thumbnail/[id]` with a
-five-minute cache, so a replaced thumbnail shows up shortly afterwards. The
-admin dashboard also has a **Refresh YouTube** button that clears the cache
-immediately.
+The feed supplies titles, dates, thumbnails and descriptions. The home page
+shows one pinned video — the official trailer — set in `content/site.ts` under
+`youtube.featured`, so newer uploads and announcements never replace it. To
+feature a different video later, change its `id` and `title` there. Because
+YouTube keeps the same thumbnail URL when artwork changes, thumbnails are served
+through `/api/youtube-thumbnail/[id]` with a five-minute cache, so a replaced
+thumbnail shows up shortly afterwards. The admin dashboard also has a **Refresh
+YouTube** button that clears the cache immediately.
 
 Videos are embedded through `youtube-nocookie.com` only after a click, so no
 third-party cookies or heavy players load on page view.
