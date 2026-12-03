@@ -1,0 +1,46 @@
+{
+  "name": "Obscura Studios™",
+  "legalName": "Obscura Studios",
+  "shortName": "Obscura",
+  "tagline": "We create worlds that stay with you.",
+  "description": "Obscura Studios™ is an independent horror studio. Small, atmospheric, first-person games about the things waiting in ordinary houses.",
+  "url": "https://obscura-studios.vercel.app",
+  "locale": "en_US",
+  "copyrightYear": 2026,
+  "itch": {
+    "username": "obscurastudios",
+    "profileUrl": "https://obscurastudios.itch.io/"
+  },
+  "youtube": {
+    "main": {
+      "label": "Obscura Studios™",
+      "handle": "@obscuragamesh",
+      "url": "https://www.youtube.com/@obscuragamesh",
+      "channelId": "UC1sda0FWfPXZOSKmnD5hI4A",
+      "subscribeUrl": "https://www.youtube.com/@obscuragamesh?sub_confirmation=1",
+      "description": "Independent horror studio. Small, atmospheric, first-person games about the things waiting in ordinary houses.",
+      "avatar": "https://yt3.googleusercontent.com/fkmVjgED7YGpPd_JArhGhQlT3msR88M9KJWO8ME8JjpRW-j_LEX2fzEsu9UICrgfSFVvJR5Leg=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "featured": {
+      "id": "gD9-l5ZBbe0",
+      "title": "NOT TO LOVE — Official Trailer"
+    },
+    "secondary": {
+      "label": "",
+      "handle": "",
+      "url": "",
+      "channelId": "",
+      "subscribeUrl": "",
+      "description": "",
+      "avatar": ""
+    }
+  },
+  "navigation": [
+    { "label": "Home", "href": "/" },
+    { "label": "Games", "href": "/games" },
+    { "label": "About", "href": "/about" },
+    { "label": "News", "href": "/news" }
+  ],
+  "contactEmail": null,
+  "featuredGameSlug": null
+}
