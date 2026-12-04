@@ -1,23 +1,6 @@
 {
   "posts": [
     {
-      "slug": "admin-screenshot-test",
-      "title": "Admin Screenshot Test",
-      "excerpt": "temp",
-      "body": "temp body",
-      "date": "2026-12-04",
-      "category": "Studio",
-      "gameSlug": null,
-      "coverImage": null,
-      "images": [
-        "/uploads/a.png",
-        "/uploads/b.png"
-      ],
-      "published": false,
-      "createdAt": "2026-12-04T05:06:28.644Z",
-      "updatedAt": "2026-12-04T05:06:28.644Z"
-    },
-    {
       "slug": "not-to-love-secret-ending-coming-soon",
       "title": "NOT TO LOVE secret ending coming soon",
       "excerpt": "A secret ending for NOT TO LOVE is in development, arriving alongside fixes for major bugs.",
