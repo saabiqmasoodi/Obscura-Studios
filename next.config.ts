@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "img.itch.zone" },
       { protocol: "https", hostname: "**.ytimg.com" },
       { protocol: "https", hostname: "yt3.googleusercontent.com" },
+      { protocol: "https", hostname: "raw.githubusercontent.com" },
     ],
   },
   turbopack: {

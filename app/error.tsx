@@ -3,6 +3,9 @@
 import { useEffect } from "react";
 
 import { ActionLink } from "@/components/ui/action-link";
+import { pages } from "@/content/pages";
+
+const copy = pages.error;
 
 export default function ErrorPage({
   error,
@@ -20,18 +23,17 @@ export default function ErrorPage({
       <div className="container-editorial">
         <div className="flex items-center gap-4 border-t border-line pt-5">
           <span className="font-display text-[10px] font-medium tracking-[0.22em] text-crimson-soft">
-            Error
+            {copy.index}
           </span>
-          <span className="eyebrow">Something went wrong</span>
+          <span className="eyebrow">{copy.eyebrow}</span>
         </div>
 
         <h1 className="mt-12 max-w-3xl text-balance font-display text-[clamp(2.5rem,6vw,5rem)] font-medium leading-[0.92] tracking-[-0.05em] text-paper">
-          The signal dropped.
+          {copy.title}
         </h1>
 
         <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
-          An unexpected error interrupted this page. Try again — if it keeps
-          happening, the problem is on our side.
+          {copy.description}
         </p>
 
         {error.digest ? (
@@ -46,10 +48,10 @@ export default function ErrorPage({
             onClick={reset}
             className="group inline-flex min-h-11 items-center justify-center gap-2.5 border border-crimson bg-crimson px-5 py-3 font-display text-[10px] font-medium uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:border-crimson-bright hover:bg-crimson-bright"
           >
-            Try again
+            {copy.retryLabel}
           </button>
           <ActionLink href="/" variant="secondary" showArrow={false}>
-            Back to home
+            {copy.homeLabel}
           </ActionLink>
         </div>
       </div>

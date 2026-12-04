@@ -5,8 +5,11 @@ import { YouTubeIcon } from "@/components/brand/youtube-icon";
 import { ActionLink } from "@/components/ui/action-link";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { VideoFacade } from "@/components/youtube/video-facade";
+import { pages } from "@/content/pages";
 import { secondaryChannel } from "@/content/site";
 import type { YouTubeData } from "@/types";
+
+const copy = pages.home.youtube;
 
 interface YouTubeSectionProps {
   data: YouTubeData;
@@ -19,10 +22,10 @@ export function YouTubeSection({ data }: YouTubeSectionProps) {
     <section className="py-20 md:py-28">
       <div className="container-editorial">
         <SectionHeading
-          index="04"
-          eyebrow="Watch"
-          title="See the worlds move."
-          description="The official trailer for NOT TO LOVE, straight from the studio channel."
+          index={copy.index}
+          eyebrow={copy.eyebrow}
+          title={copy.title}
+          description={copy.description}
           action={
             <ActionLink
               href={channel.url}
@@ -30,7 +33,7 @@ export function YouTubeSection({ data }: YouTubeSectionProps) {
               external
               className="px-0 py-0"
             >
-              YouTube channel
+              {copy.ctaLabel}
             </ActionLink>
           }
         />

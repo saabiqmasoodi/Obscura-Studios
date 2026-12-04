@@ -4,8 +4,11 @@ import Link from "next/link";
 import { ActionLink } from "@/components/ui/action-link";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { pages } from "@/content/pages";
 import { formatDate } from "@/lib/format";
 import type { NewsEntry } from "@/types";
+
+const copy = pages.home.news;
 
 interface LatestNewsProps {
   entries: NewsEntry[];
@@ -16,17 +19,17 @@ export function LatestNews({ entries }: LatestNewsProps) {
     <section className="py-20 md:py-28">
       <div className="container-editorial">
         <SectionHeading
-          index="05"
-          eyebrow="Latest news"
-          title="From the studio."
-          description="Releases, trailers and notes on what comes next."
+          index={copy.index}
+          eyebrow={copy.eyebrow}
+          title={copy.title}
+          description={copy.description}
           action={
             <ActionLink
               href="/news"
               variant="ghost"
               className="px-0 py-0"
             >
-              All updates
+              {copy.ctaLabel}
             </ActionLink>
           }
         />

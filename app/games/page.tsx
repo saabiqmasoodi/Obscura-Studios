@@ -2,19 +2,18 @@ import type { Metadata } from "next";
 
 import { GameCard } from "@/components/games/game-card";
 import { ActionLink } from "@/components/ui/action-link";
+import { pages } from "@/content/pages";
 import { site } from "@/content/site";
 import { getGames } from "@/lib/itch";
 import { pageOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Games",
-  description:
-    "The Obscura Studios™ catalogue: small, atmospheric, first-person horror games about the things waiting in ordinary houses.",
+  description: pages.games.description,
   alternates: { canonical: "/games" },
   openGraph: pageOpenGraph({
     title: `Games — ${site.name}`,
-    description:
-      "The Obscura Studios™ catalogue: small, atmospheric, first-person horror games about the things waiting in ordinary houses.",
+    description: pages.games.description,
     url: "/games",
   }),
 };
@@ -30,9 +29,9 @@ export default async function GamesPage() {
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-5">
             <div className="flex items-baseline gap-4">
               <span className="font-display text-[10px] font-medium tracking-[0.22em] text-crimson-soft">
-                Index
+                {pages.games.index}
               </span>
-              <span className="eyebrow">The catalogue</span>
+              <span className="eyebrow">{pages.games.eyebrow}</span>
             </div>
             <span className="eyebrow">
               {count} {count === 1 ? "release" : "releases"}
@@ -40,13 +39,11 @@ export default async function GamesPage() {
           </div>
 
           <h1 className="mt-8 text-balance font-display text-[clamp(4rem,12vw,9rem)] font-medium leading-[0.84] tracking-[-0.055em] text-paper">
-            Games
+            {pages.games.title}
           </h1>
 
           <p className="mt-8 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-            Small, atmospheric, first-person horror games about the things
-            waiting in ordinary houses. Every release is available through
-            itch.io.
+            {pages.games.description}
           </p>
         </div>
       </section>

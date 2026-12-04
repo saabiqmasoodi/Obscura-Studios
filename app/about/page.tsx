@@ -5,18 +5,19 @@ import type { ReactNode } from "react";
 import { YouTubeIcon } from "@/components/brand/youtube-icon";
 import { ActionLink } from "@/components/ui/action-link";
 import { Reveal } from "@/components/ui/reveal";
+import { pages } from "@/content/pages";
 import { site } from "@/content/site";
 import { pageOpenGraph } from "@/lib/metadata";
 
+const copy = pages.about;
+
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "Obscura Studios™ is an independent horror studio. Small, atmospheric, first-person games about the things waiting in ordinary houses.",
+  description: copy.description,
   alternates: { canonical: "/about" },
   openGraph: pageOpenGraph({
     title: `About — ${site.name}`,
-    description:
-      "An independent horror studio making small, atmospheric, first-person games about the things waiting in ordinary houses.",
+    description: copy.description,
     url: "/about",
   }),
 };
@@ -53,92 +54,90 @@ export default function AboutPage() {
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-5">
             <div className="flex items-baseline gap-4">
               <span className="font-display text-[10px] font-medium tracking-[0.22em] text-crimson-soft">
-                About
+                {copy.index}
               </span>
               <span className="eyebrow">{site.name}</span>
             </div>
-            <span className="eyebrow">Independent horror studio</span>
+            <span className="eyebrow">{copy.eyebrow}</span>
           </div>
 
           <h1 className="mt-8 max-w-5xl text-balance font-display text-[clamp(3rem,8vw,7rem)] font-medium leading-[0.88] tracking-[-0.055em] text-paper">
-            A studio drawn to the dark.
+            {copy.title}
           </h1>
 
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-            Obscura Studios™ is an independent horror studio making small,
-            atmospheric, first-person games about the things waiting in ordinary
-            houses. From unsettling worlds to unexpected stories, every project
-            begins with an idea worth exploring.
+            {copy.description}
           </p>
         </div>
       </section>
 
       <section className="pb-24 md:pb-32">
         <div className="container-editorial">
-          <AboutRow index="01" label="Identity">
+          <AboutRow index={copy.identity.index} label={copy.identity.label}>
             <p className="text-balance font-display text-2xl font-medium leading-[1.2] tracking-[-0.03em] text-paper md:text-3xl">
-              We make small, atmospheric, first-person games about the things
-              waiting in ordinary houses.
+              {copy.identity.headline}
             </p>
             <p className="mt-6 text-base leading-relaxed text-muted">
-              Our work begins with a place, a sound, or a question that will not
-              leave us alone. The result is a game that asks for your attention
-              rather than your reflexes — and rewards it with a world that stays
-              with you after the screen goes dark.
+              {copy.identity.body}
             </p>
           </AboutRow>
 
-          <AboutRow index="02" label="Philosophy">
-            <p className="text-base leading-relaxed text-muted">
-              We are interested in the moment before something happens — the
-              sound downstairs, the door that should be closed, the room you do
-              not remember leaving. Atmosphere is not decoration to us. It is
-              the story.
-            </p>
-            <p className="mt-6 text-base leading-relaxed text-muted">
-              We would rather build one room you remember than ten you walk
-              through. Restraint, contrast, and a little silence do more than
-              noise ever could.
-            </p>
+          <AboutRow index={copy.philosophy.index} label={copy.philosophy.label}>
+            {copy.philosophy.paragraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className={
+                  index === 0
+                    ? "text-base leading-relaxed text-muted"
+                    : "mt-6 text-base leading-relaxed text-muted"
+                }
+              >
+                {paragraph}
+              </p>
+            ))}
           </AboutRow>
 
-          <AboutRow index="03" label="Approach">
-            <p className="text-base leading-relaxed text-muted">
-              Small scope. Focused development. Sound, light, and space doing as
-              much work as spectacle. We prototype early, playtest often, and
-              keep only what makes the world feel more real.
-            </p>
-            <p className="mt-6 text-base leading-relaxed text-muted">
-              Every release is built to be finished, not padded. If a moment
-              does not earn its place, it does not ship.
-            </p>
+          <AboutRow index={copy.approach.index} label={copy.approach.label}>
+            {copy.approach.paragraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className={
+                  index === 0
+                    ? "text-base leading-relaxed text-muted"
+                    : "mt-6 text-base leading-relaxed text-muted"
+                }
+              >
+                {paragraph}
+              </p>
+            ))}
           </AboutRow>
 
-          <AboutRow index="04" label="What we make">
-            <p className="text-base leading-relaxed text-muted">
-              First-person horror and narrative experiences. Compact,
-              atmospheric games built around curiosity, tension, and the feeling
-              that the place you are standing in is not quite right.
-            </p>
-            <p className="mt-6 text-base leading-relaxed text-muted">
-              Our debut release, <span className="text-paper">NOT TO LOVE</span>,
-              is available on itch.io for Windows, macOS, and Linux — a basement
-              that does not want you to leave.
-            </p>
+          <AboutRow index={copy.whatWeMake.index} label={copy.whatWeMake.label}>
+            {copy.whatWeMake.paragraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className={
+                  index === 0
+                    ? "text-base leading-relaxed text-muted"
+                    : "mt-6 text-base leading-relaxed text-muted"
+                }
+              >
+                {paragraph}
+              </p>
+            ))}
             <div className="mt-7 flex flex-wrap gap-3">
               <ActionLink href="/games/not-to-love" variant="secondary">
-                View the game
+                {copy.whatWeMake.primaryCtaLabel}
               </ActionLink>
               <ActionLink href={site.itch.profileUrl} external variant="secondary">
-                itch.io
+                {copy.whatWeMake.secondaryCtaLabel}
               </ActionLink>
             </div>
           </AboutRow>
 
-          <AboutRow index="05" label="Elsewhere">
+          <AboutRow index={copy.elsewhere.index} label={copy.elsewhere.label}>
             <p className="text-base leading-relaxed text-muted">
-              Trailers, teasers, and development notes are published on the
-              studio channel. Releases live on itch.io.
+              {copy.elsewhere.body}
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a

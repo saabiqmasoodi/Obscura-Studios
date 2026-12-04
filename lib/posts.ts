@@ -91,6 +91,7 @@ function toEntry(record: PostRecord): NewsEntry {
     category: record.category,
     gameSlug: record.gameSlug,
     coverImage: record.coverImage,
+    images: record.images,
     body: parsePostBody(record.body),
   };
 }

@@ -8,7 +8,7 @@ import { Suspense } from "react";
 import { ActionLink } from "@/components/ui/action-link";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/format";
-import { defaultOgImage, defaultTwitterImage } from "@/lib/metadata";
+import { absoluteUrl, defaultOgImage, defaultTwitterImage } from "@/lib/metadata";
 import { getPublishedPost, getPublishedPosts } from "@/lib/posts";
 import type { NewsEntry } from "@/types";
 
@@ -29,7 +29,7 @@ export async function generateMetadata({
   if (!entry) return { title: "Update not found" };
 
   const images = entry.coverImage
-    ? [{ url: entry.coverImage, alt: entry.title }]
+    ? [{ url: absoluteUrl(entry.coverImage) as string, alt: entry.title }]
     : [defaultOgImage];
 
   return {
@@ -50,7 +50,9 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${entry.title} — ${site.name}`,
       description: entry.excerpt,
-      images: entry.coverImage ? [entry.coverImage] : [defaultTwitterImage],
+      images: entry.coverImage
+        ? [absoluteUrl(entry.coverImage) as string]
+        : [defaultTwitterImage],
     },
   };
 }
@@ -187,6 +189,31 @@ async function NewsDetail({ params }: NewsPageParams) {
                 );
               })}
 
+              {entry.images && entry.images.length > 0 ? (
+                <div className="mt-12">
+                  <p className="eyebrow">Screenshots</p>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                    {entry.images.map((src, index) => (
+                      <a
+                        key={`${src}-${index}`}
+                        href={src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative block aspect-[16/9] overflow-hidden border border-line bg-surface/40"
+                      >
+                        <Image
+                          src={src}
+                          alt={`${entry.title} screenshot ${index + 1}`}
+                          fill
+                          sizes="(min-width: 768px) 28rem, 100vw"
+                          className="object-cover transition-transform duration-500 ease-cinema group-hover:scale-[1.03]"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
               {entry.gameSlug ? (
                 <div className="mt-12 border border-line p-6">
                   <p className="eyebrow">Related game</p>
@@ -223,6 +250,10 @@ function NewsDetailSkeleton() {
 }
 
 function NewsStructuredData({ entry }: { entry: NewsEntry }) {
+  const images = [entry.coverImage, ...(entry.images ?? [])]
+    .map(absoluteUrl)
+    .filter((image): image is string => Boolean(image));
+
   const data = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
@@ -230,9 +261,7 @@ function NewsStructuredData({ entry }: { entry: NewsEntry }) {
     description: entry.excerpt,
     datePublished: entry.date,
     dateModified: entry.date,
-    ...(entry.coverImage
-      ? { image: [`${site.url}${entry.coverImage}`] }
-      : {}),
+    ...(images.length > 0 ? { image: images } : {}),
     author: {
       "@type": "Organization",
       name: site.name,

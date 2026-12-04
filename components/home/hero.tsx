@@ -6,7 +6,10 @@ import { useRef } from "react";
 
 import { EclipseMark } from "@/components/brand/eclipse-mark";
 import { ActionLink } from "@/components/ui/action-link";
+import { pages } from "@/content/pages";
 import { site } from "@/content/site";
+
+const hero = pages.home.hero;
 
 const container = {
   hidden: {},
@@ -65,18 +68,18 @@ export function Hero() {
         animate="visible"
       >
         <motion.p variants={fade} className="eyebrow">
-          Independent horror studio
+          {hero.eyebrow}
         </motion.p>
 
         <h1 className="display-hero mt-8 text-paper">
           <span className="block overflow-hidden pb-1">
             <motion.span variants={line} className="block">
-              OBSCURA
+              {hero.wordmarkFirst}
             </motion.span>
           </span>{" "}
           <span className="block overflow-hidden pb-2">
             <motion.span variants={line} className="block">
-              STUDIOS
+              {hero.wordmarkSecond}
               <span
                 aria-hidden="true"
                 className="ml-[0.08em] align-top text-[0.16em] font-normal tracking-normal text-paper/60"
@@ -98,8 +101,7 @@ export function Hero() {
             variants={fade}
             className="max-w-sm text-sm leading-relaxed text-muted md:col-span-4 md:col-start-9"
           >
-            An independent horror studio building small, atmospheric,
-            first-person games about the things waiting in ordinary houses.
+            {hero.description}
           </motion.p>
         </div>
 
@@ -107,15 +109,15 @@ export function Hero() {
           variants={fade}
           className="mt-10 flex flex-wrap items-center gap-3"
         >
-          <ActionLink href="/games">Explore games</ActionLink>
+          <ActionLink href={hero.primaryCtaHref}>{hero.primaryCtaLabel}</ActionLink>
           <ActionLink
-            href="https://www.youtube.com/watch?v=gD9-l5ZBbe0"
+            href={hero.trailerCtaHref}
             variant="secondary"
             external
             showArrow={false}
             icon={<Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />}
           >
-            Watch the trailer
+            {hero.trailerCtaLabel}
           </ActionLink>
         </motion.div>
       </motion.div>
@@ -127,9 +129,9 @@ export function Hero() {
         transition={{ delay: 0.9, duration: 0.8 }}
       >
         <div className="flex flex-col gap-3 border-t border-line pt-5 font-display text-[9px] uppercase tracking-[0.2em] text-muted sm:flex-row sm:items-center sm:justify-between">
-          <span>Independent horror studio</span>
-          <span className="hidden sm:inline">NOT TO LOVE is out now</span>
-          <span>Windows · macOS · Linux</span>
+          <span>{hero.footerLeft}</span>
+          <span className="hidden sm:inline">{hero.footerCenter}</span>
+          <span>{hero.footerRight}</span>
         </div>
       </motion.div>
     </section>

@@ -1,6 +1,8 @@
 import { ActionLink } from "@/components/ui/action-link";
 import { Reveal } from "@/components/ui/reveal";
-import { site } from "@/content/site";
+import { pages } from "@/content/pages";
+
+const studio = pages.home.studio;
 
 export function StudioIntro() {
   return (
@@ -10,28 +12,25 @@ export function StudioIntro() {
           <div className="md:col-span-3">
             <div className="flex items-baseline gap-4">
               <span className="font-display text-[10px] font-medium tracking-[0.22em] text-crimson-soft">
-                03
+                {studio.index}
               </span>
-              <span className="eyebrow">The studio</span>
+              <span className="eyebrow">{studio.eyebrow}</span>
             </div>
           </div>
 
           <Reveal className="md:col-span-8 md:col-start-5">
             <p className="text-balance font-display text-2xl font-medium leading-[1.16] tracking-[-0.03em] text-paper md:text-4xl">
-              {site.name} is an independent horror studio focused on creating
-              memorable interactive experiences.
+              {studio.headline}
             </p>
             <p className="mt-8 max-w-xl text-base leading-relaxed text-muted">
-              From unsettling worlds to unexpected stories, every project
-              begins with an idea worth exploring. We build small, atmospheric,
-              first-person games about the things waiting in ordinary houses.
+              {studio.body}
             </p>
             <ActionLink
               href="/about"
               variant="ghost"
               className="mt-8 px-0 py-0"
             >
-              About the studio
+              {studio.ctaLabel}
             </ActionLink>
           </Reveal>
         </div>

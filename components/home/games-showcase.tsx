@@ -4,9 +4,12 @@ import Link from "next/link";
 import { ActionLink } from "@/components/ui/action-link";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { GameCard } from "@/components/games/game-card";
+import { pages } from "@/content/pages";
 import { site } from "@/content/site";
 import { formatMonthYear } from "@/lib/format";
 import type { Game } from "@/types";
+
+const copy = pages.home.games;
 
 interface GamesShowcaseProps {
   games: Game[];
@@ -17,17 +20,17 @@ export function GamesShowcase({ games }: GamesShowcaseProps) {
     <section className="py-20 md:py-28">
       <div className="container-editorial">
         <SectionHeading
-          index="02"
-          eyebrow="Our games"
-          title="Worlds you can step into."
-          description="Every release begins with a place worth getting lost in. This is the current catalogue."
+          index={copy.index}
+          eyebrow={copy.eyebrow}
+          title={copy.title}
+          description={copy.description}
           action={
             <ActionLink
               href="/games"
               variant="ghost"
               className="px-0 py-0"
             >
-              View all games
+              {copy.ctaLabel}
             </ActionLink>
           }
         />
@@ -74,8 +77,7 @@ export function GamesShowcase({ games }: GamesShowcaseProps) {
           ) : (
             <div className="border-t border-line pt-8">
               <p className="max-w-lg text-base leading-relaxed text-muted">
-                The catalogue is being prepared. Follow the studio on YouTube
-                for the first look at what comes next.
+                {copy.emptyText}
               </p>
               <ActionLink
                 href={site.youtube.main.url}
@@ -83,7 +85,7 @@ export function GamesShowcase({ games }: GamesShowcaseProps) {
                 external
                 className="mt-6"
               >
-                Watch on YouTube
+                {copy.emptyCtaLabel}
               </ActionLink>
             </div>
           )}

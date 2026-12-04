@@ -1,0 +1,126 @@
+{
+  "home": {
+    "hero": {
+      "eyebrow": "Independent horror studio",
+      "wordmarkFirst": "OBSCURA",
+      "wordmarkSecond": "STUDIOS",
+      "description": "An independent horror studio building small, atmospheric, first-person games about the things waiting in ordinary houses.",
+      "primaryCtaLabel": "Explore games",
+      "primaryCtaHref": "/games",
+      "trailerCtaLabel": "Watch the trailer",
+      "trailerCtaHref": "https://www.youtube.com/watch?v=gD9-l5ZBbe0",
+      "footerLeft": "Independent horror studio",
+      "footerCenter": "NOT TO LOVE is out now",
+      "footerRight": "Windows · macOS · Linux"
+    },
+    "featured": {
+      "index": "01",
+      "eyebrow": "Featured release",
+      "kicker": "Debut release"
+    },
+    "games": {
+      "index": "02",
+      "eyebrow": "Our games",
+      "title": "Worlds you can step into.",
+      "description": "Every release begins with a place worth getting lost in. This is the current catalogue.",
+      "ctaLabel": "View all games",
+      "emptyText": "The catalogue is being prepared. Follow the studio on YouTube for the first look at what comes next.",
+      "emptyCtaLabel": "Watch on YouTube"
+    },
+    "studio": {
+      "index": "03",
+      "eyebrow": "The studio",
+      "headline": "Obscura Studios™ is an independent horror studio focused on creating memorable interactive experiences.",
+      "body": "From unsettling worlds to unexpected stories, every project begins with an idea worth exploring. We build small, atmospheric, first-person games about the things waiting in ordinary houses.",
+      "ctaLabel": "About the studio"
+    },
+    "youtube": {
+      "index": "04",
+      "eyebrow": "Watch",
+      "title": "See the worlds move.",
+      "description": "The official trailer for NOT TO LOVE, straight from the studio channel.",
+      "ctaLabel": "YouTube channel"
+    },
+    "news": {
+      "index": "05",
+      "eyebrow": "Latest news",
+      "title": "From the studio.",
+      "description": "Releases, trailers and notes on what comes next.",
+      "ctaLabel": "All updates"
+    }
+  },
+  "games": {
+    "index": "Index",
+    "eyebrow": "The catalogue",
+    "title": "Games",
+    "description": "Small, atmospheric, first-person horror games about the things waiting in ordinary houses. Every release is available through itch.io."
+  },
+  "news": {
+    "index": "News",
+    "eyebrow": "Studio updates",
+    "title": "News & updates.",
+    "description": "Releases, trailers, and notes on what the studio is building next.",
+    "footerText": "Follow the studio for trailers, teasers, and development notes.",
+    "footerCtaLabel": "Subscribe on YouTube"
+  },
+  "about": {
+    "index": "About",
+    "eyebrow": "Independent horror studio",
+    "title": "A studio drawn to the dark.",
+    "description": "Obscura Studios™ is an independent horror studio making small, atmospheric, first-person games about the things waiting in ordinary houses. From unsettling worlds to unexpected stories, every project begins with an idea worth exploring.",
+    "identity": {
+      "index": "01",
+      "label": "Identity",
+      "headline": "We make small, atmospheric, first-person games about the things waiting in ordinary houses.",
+      "body": "Our work begins with a place, a sound, or a question that will not leave us alone. The result is a game that asks for your attention rather than your reflexes — and rewards it with a world that stays with you after the screen goes dark."
+    },
+    "philosophy": {
+      "index": "02",
+      "label": "Philosophy",
+      "paragraphs": [
+        "We are interested in the moment before something happens — the sound downstairs, the door that should be closed, the room you do not remember leaving. Atmosphere is not decoration to us. It is the story.",
+        "We would rather build one room you remember than ten you walk through. Restraint, contrast, and a little silence do more than noise ever could."
+      ]
+    },
+    "approach": {
+      "index": "03",
+      "label": "Approach",
+      "paragraphs": [
+        "Small scope. Focused development. Sound, light, and space doing as much work as spectacle. We prototype early, playtest often, and keep only what makes the world feel more real.",
+        "Every release is built to be finished, not padded. If a moment does not earn its place, it does not ship."
+      ]
+    },
+    "whatWeMake": {
+      "index": "04",
+      "label": "What we make",
+      "paragraphs": [
+        "First-person horror and narrative experiences. Compact, atmospheric games built around curiosity, tension, and the feeling that the place you are standing in is not quite right.",
+        "Our debut release, NOT TO LOVE, is available on itch.io for Windows, macOS, and Linux — a basement that does not want you to leave."
+      ],
+      "primaryCtaLabel": "View the game",
+      "secondaryCtaLabel": "itch.io"
+    },
+    "elsewhere": {
+      "index": "05",
+      "label": "Elsewhere",
+      "body": "Trailers, teasers, and development notes are published on the studio channel. Releases live on itch.io."
+    }
+  },
+  "notFound": {
+    "index": "404",
+    "eyebrow": "Nothing here",
+    "title": "This page is still in the dark.",
+    "description": "The address may have changed, or the page may never have existed. Either way, there is nothing to see here.",
+    "homeLabel": "Back to home",
+    "gamesLabel": "Browse games",
+    "newsLabel": "Read the latest updates"
+  },
+  "error": {
+    "index": "Error",
+    "eyebrow": "Something went wrong",
+    "title": "The signal dropped.",
+    "description": "An unexpected error interrupted this page. Try again — if it keeps happening, the problem is on our side.",
+    "retryLabel": "Try again",
+    "homeLabel": "Back to home"
+  }
+}

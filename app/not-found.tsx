@@ -4,6 +4,9 @@ import { ArrowLeft } from "lucide-react";
 
 import { EclipseMark } from "@/components/brand/eclipse-mark";
 import { ActionLink } from "@/components/ui/action-link";
+import { pages } from "@/content/pages";
+
+const copy = pages.notFound;
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -18,27 +21,26 @@ export default function NotFound() {
       <div className="container-editorial relative z-10">
         <div className="flex items-center gap-4 border-t border-line pt-5">
           <span className="font-display text-[10px] font-medium tracking-[0.22em] text-crimson-soft">
-            404
+            {copy.index}
           </span>
-          <span className="eyebrow">Nothing here</span>
+          <span className="eyebrow">{copy.eyebrow}</span>
         </div>
 
         <div className="mt-12 grid gap-12 md:grid-cols-12 md:items-center">
           <div className="md:col-span-7">
             <h1 className="text-balance font-display text-[clamp(2.75rem,7vw,5.5rem)] font-medium leading-[0.9] tracking-[-0.05em] text-paper">
-              This page is still in the dark.
+              {copy.title}
             </h1>
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
-              The address may have changed, or the page may never have existed.
-              Either way, there is nothing to see here.
+              {copy.description}
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
               <ActionLink href="/" showArrow={false}>
-                Back to home
+                {copy.homeLabel}
               </ActionLink>
               <ActionLink href="/games" variant="secondary">
-                Browse games
+                {copy.gamesLabel}
               </ActionLink>
             </div>
 
@@ -50,7 +52,7 @@ export default function NotFound() {
                 className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1"
                 aria-hidden="true"
               />
-              Read the latest updates
+              {copy.newsLabel}
             </Link>
           </div>
 

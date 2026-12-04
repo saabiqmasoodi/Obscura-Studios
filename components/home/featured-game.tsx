@@ -4,7 +4,10 @@ import { ActionLink } from "@/components/ui/action-link";
 import { GameCover } from "@/components/ui/game-cover";
 import { StatusPill } from "@/components/ui/status-pill";
 import { formatMonthYear } from "@/lib/format";
+import { pages } from "@/content/pages";
 import type { Game } from "@/types";
+
+const copy = pages.home.featured;
 
 interface FeaturedGameProps {
   game: Game;
@@ -45,9 +48,9 @@ export function FeaturedGame({ game }: FeaturedGameProps) {
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
           <div className="flex items-baseline gap-4">
             <span className="font-display text-[10px] font-medium tracking-[0.22em] text-crimson-soft">
-              01
+              {copy.index}
             </span>
-            <span className="eyebrow">Featured release</span>
+            <span className="eyebrow">{copy.eyebrow}</span>
           </div>
           <StatusPill status={game.status} label={game.statusLabel} />
         </div>
@@ -73,7 +76,7 @@ export function FeaturedGame({ game }: FeaturedGameProps) {
           </div>
 
           <div className="lg:col-span-5">
-            <p className="eyebrow text-crimson-soft">Debut release</p>
+            <p className="eyebrow text-crimson-soft">{copy.kicker}</p>
             <h2 className="mt-4 text-balance font-display text-[clamp(2.75rem,6vw,5.5rem)] font-medium leading-[0.9] tracking-[-0.05em] text-paper">
               {game.title}
             </h2>

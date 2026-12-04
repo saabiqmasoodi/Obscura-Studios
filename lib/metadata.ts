@@ -41,3 +41,13 @@ export function pageOpenGraph({
 }
 
 export const defaultTwitterImage = defaultOgImage.url;
+
+/**
+ * Turns a relative content path such as `/uploads/cover.png` into an absolute
+ * URL. Already-absolute URLs (CDN, GitHub raw, etc.) pass through unchanged.
+ */
+export function absoluteUrl(path: string | null | undefined): string | undefined {
+  if (!path) return undefined;
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${site.url}${path.startsWith("/") ? "" : "/"}${path}`;
+}

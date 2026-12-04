@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { ActionLink } from "@/components/ui/action-link";
 import { Reveal } from "@/components/ui/reveal";
+import { pages } from "@/content/pages";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/format";
 import { pageOpenGraph } from "@/lib/metadata";
@@ -12,13 +13,11 @@ import { getPublishedPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "News",
-  description:
-    "Releases, trailers, and studio updates from Obscura Studios™.",
+  description: pages.news.description,
   alternates: { canonical: "/news" },
   openGraph: pageOpenGraph({
     title: `News — ${site.name}`,
-    description:
-      "Releases, trailers, and studio updates from Obscura Studios™.",
+    description: pages.news.description,
     url: "/news",
   }),
 };
@@ -34,9 +33,9 @@ export default function NewsPage() {
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-5">
             <div className="flex items-baseline gap-4">
               <span className="font-display text-[10px] font-medium tracking-[0.22em] text-crimson-soft">
-                News
+                {pages.news.index}
               </span>
-              <span className="eyebrow">Studio updates</span>
+              <span className="eyebrow">{pages.news.eyebrow}</span>
             </div>
             <span className="eyebrow">
               {sorted.length} {sorted.length === 1 ? "entry" : "entries"}
@@ -44,11 +43,11 @@ export default function NewsPage() {
           </div>
 
           <h1 className="mt-8 max-w-4xl text-balance font-display text-[clamp(3rem,9vw,8rem)] font-medium leading-[0.86] tracking-[-0.055em] text-paper">
-            News &amp; updates.
+            {pages.news.title}
           </h1>
 
           <p className="mt-8 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-            Releases, trailers, and notes on what the studio is building next.
+            {pages.news.description}
           </p>
         </div>
       </section>
@@ -141,10 +140,10 @@ export default function NewsPage() {
 
           <div className="mt-16 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-md text-sm leading-relaxed text-muted">
-              Follow the studio for trailers, teasers, and development notes.
+              {pages.news.footerText}
             </p>
             <ActionLink href={site.youtube.main.url} external variant="secondary">
-              Subscribe on YouTube
+              {pages.news.footerCtaLabel}
             </ActionLink>
           </div>
         </div>

@@ -61,6 +61,7 @@ export interface PostRecord {
   category: NewsCategory;
   gameSlug?: string;
   coverImage?: string;
+  images?: string[];
   body: string;
   published: boolean;
   updatedAt?: string;
@@ -74,6 +75,7 @@ export interface NewsEntry {
   category: NewsCategory;
   gameSlug?: string;
   coverImage?: string;
+  images?: string[];
   body: NewsBlock[];
 }
 
