@@ -40,6 +40,7 @@ Most edits are plain data, not code:
 | `content/games.ts` | Editorial overrides for each game, keyed by itch.io slug |
 | `content/fallback-games.ts` | Verified catalogue snapshot used if the API is unavailable |
 | `content/posts.json` | News posts. Managed through the private admin app; can also be edited by hand |
+| `content/pages.json` | Every headline, description, label, and link on the public pages |
 | `types/index.ts` | Shared content types |
 
 ### Adding a game
@@ -151,9 +152,10 @@ It is password-protected (owner only) and commits changes straight to this
 repository through the GitHub Contents API, which triggers a Vercel rebuild.
 The public site contains no admin code, routes, or secrets.
 
-What it manages: posts, the games catalogue, media in `public/uploads/`, and
-the site settings in `content/site.json` (studio details, links, navigation,
-featured video).
+What it manages: posts (including screenshot galleries), the games catalogue,
+media in `public/uploads/`, the site settings in `content/site.json` (studio
+details, links, navigation, featured video), and every line of page copy in
+`content/pages.json`.
 
 Source: https://github.com/saabiqmasoodi/obscura-studios-admin
 
