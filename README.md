@@ -35,10 +35,11 @@ Most edits are plain data, not code:
 
 | File | What it controls |
 | --- | --- |
-| `content/site.ts` | Studio name, tagline, URL, itch.io profile, YouTube channels |
+| `content/site.json` | Studio name, tagline, URL, itch.io profile, YouTube channels, navigation |
+| `content/site.ts` | Loads `site.json` and adds environment-aware values |
 | `content/games.ts` | Editorial overrides for each game, keyed by itch.io slug |
 | `content/fallback-games.ts` | Verified catalogue snapshot used if the API is unavailable |
-| `content/posts.json` | News posts. Managed through `/admin`; can also be edited by hand |
+| `content/posts.json` | News posts. Managed through the private admin app; can also be edited by hand |
 | `types/index.ts` | Shared content types |
 
 ### Adding a game
@@ -117,8 +118,7 @@ shows one pinned video — the official trailer — set in `content/site.ts` und
 feature a different video later, change its `id` and `title` there. Because
 YouTube keeps the same thumbnail URL when artwork changes, thumbnails are served
 through `/api/youtube-thumbnail/[id]` with a five-minute cache, so a replaced
-thumbnail shows up shortly afterwards. The admin dashboard also has a **Refresh
-YouTube** button that clears the cache immediately.
+thumbnail shows up shortly afterwards.
 
 Videos are embedded through `youtube-nocookie.com` only after a click, so no
 third-party cookies or heavy players load on page view.
@@ -141,50 +141,21 @@ All marks live in `public/branding/`:
 The in-app icon (`app/icon.svg`) and Apple touch icon are generated from the same
 geometry. The mark is monochrome only: no text, gradients or colour.
 
-## Admin panel
+## Admin
 
-There is deliberately no login or sign-up form. Access is a secret capability
-URL:
+Content is managed from a separate, private app:
 
-```
-https://your-domain.com/admin/access?token=$ADMIN_ACCESS_TOKEN
-```
+**https://obscura-studios-admin.vercel.app**
 
-Opening it validates the token, sets a signed HttpOnly, SameSite=Strict cookie,
-and redirects to `/admin`. Anyone holding the link has admin access, so treat it
-like a password. **Lock** in the admin header clears the cookie.
+It is password-protected (owner only) and commits changes straight to this
+repository through the GitHub Contents API, which triggers a Vercel rebuild.
+The public site contains no admin code, routes, or secrets.
 
-Generate both secrets with:
+What it manages: posts, the games catalogue, media in `public/uploads/`, and
+the site settings in `content/site.json` (studio details, links, navigation,
+featured video).
 
-```bash
-openssl rand -hex 32   # ADMIN_ACCESS_TOKEN
-openssl rand -hex 32   # ADMIN_SESSION_SECRET
-```
-
-Add them to `.env.local` locally and to the host's environment in production.
-If either is missing, `/admin` redirects home and the access route returns 404.
-
-The panel supports drafts, publishing, editing, deleting, and a cover image per
-post. Bodies use a small Markdown subset: `## Heading`, `> Quote`, and
-`[Label](url)` lines become headings, pull quotes, and buttons.
-
-### Post storage
-
-In production the admin commits to GitHub with a fine-grained token:
-
-| Variable | Purpose |
-| --- | --- |
-| `GITHUB_TOKEN` | Fine-grained PAT with **Contents: Read and write** on the site repo |
-| `GITHUB_REPO` | `owner/repository` |
-| `GITHUB_BRANCH` | Optional, defaults to `main` |
-| `DEPLOY_HOOK_URL` | Optional Vercel Deploy Hook; triggers a deploy after each save |
-
-Each save updates `content/posts.json`; cover images go to `public/uploads/`.
-Connect the repository to Vercel so the commit triggers a rebuild. If a deploy
-hook is set, the admin calls it directly as well.
-
-Locally, when `GITHUB_TOKEN` is unset, saves are written to this machine instead
-of GitHub.
+Source: https://github.com/saabiqmasoodi/obscura-studios-admin
 
 ## Deployment
 
@@ -194,29 +165,20 @@ Set these environment variables on the host:
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
 ITCH_API_KEY=...
 REVALIDATE_SECRET=...
-ADMIN_ACCESS_TOKEN=...
-ADMIN_SESSION_SECRET=...
-GITHUB_TOKEN=...
-GITHUB_REPO=owner/repository
-GITHUB_BRANCH=main
-DEPLOY_HOOK_URL=...        # optional
 ```
 
 Then `npm run build && npm start`, or deploy to Vercel. The site is fully static
-where possible; only the API routes, admin panel, and on-demand revalidation
-need a server.
+where possible; only the API routes and on-demand revalidation need a server.
 
 ### Vercel checklist
 
 1. Import the GitHub repo as a Vercel project.
 2. Add the variables above under **Settings → Environment Variables**
-   (Production). `NEXT_PUBLIC_SITE_URL` must be the exact production domain,
-   and `GITHUB_TOKEN` needs **Contents: Read and write** on the repo.
+   (Production). `NEXT_PUBLIC_SITE_URL` must be the exact production domain.
 3. Redeploy so the new variables are baked into the build.
-4. Open `https://your-domain.com/admin/access?token=$ADMIN_ACCESS_TOKEN` once.
 
-If `GITHUB_TOKEN` is missing, the admin still opens but saving is disabled,
-because Vercel's filesystem is read-only.
+The private admin is a separate Vercel project
+(`obscura-studios-admin`); see its repository README for its own variables.
 
 ## Structure
 
@@ -228,17 +190,14 @@ app/
   about/page.tsx           Studio
   news/page.tsx            Updates
   news/[slug]/page.tsx     Update detail
-  admin/                   Private post manager (secret-link access)
-  admin/access/route.ts    Sets the signed admin cookie
   api/revalidate/route.ts  On-demand cache invalidation
   api/youtube-thumbnail/   Thumbnail proxy with a five-minute cache
   icon.svg                 Favicon
 components/
-  admin/                   Post editor and delete control
   brand/                   Eclipse mark, lockup
   home/                    Homepage sections
   games/                   Cards, gallery
-  layout/                  Header, footer, admin chrome switch
+  layout/                  Header and footer
   ui/                      Actions, headings, reveal, cover
   youtube/                 Video facade and rows
 content/                   Editable site data
