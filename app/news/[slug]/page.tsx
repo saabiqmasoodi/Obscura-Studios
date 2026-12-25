@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { EclipseMark } from "@/components/brand/eclipse-mark";
 import { ActionLink } from "@/components/ui/action-link";
+import { SafeImage } from "@/components/ui/safe-image";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/format";
 import { absoluteUrl, defaultOgImage, defaultTwitterImage } from "@/lib/metadata";
@@ -107,13 +108,18 @@ async function NewsDetail({ params }: NewsPageParams) {
 
           {entry.coverImage ? (
             <div className="relative mt-8 aspect-[16/9] w-full max-w-4xl overflow-hidden border border-line">
-              <Image
+              <SafeImage
                 src={entry.coverImage}
                 alt=""
                 fill
                 priority
                 sizes="(min-width: 1024px) 56rem, 100vw"
                 className="object-cover"
+                fallback={
+                  <span className="absolute inset-0 flex items-center justify-center bg-elevated">
+                    <EclipseMark className="h-10 w-10 text-paper/20" />
+                  </span>
+                }
               />
             </div>
           ) : null}
@@ -201,12 +207,17 @@ async function NewsDetail({ params }: NewsPageParams) {
                         rel="noopener noreferrer"
                         className="group relative block aspect-[16/9] overflow-hidden border border-line bg-surface/40"
                       >
-                        <Image
+                        <SafeImage
                           src={src}
                           alt={`${entry.title} screenshot ${index + 1}`}
                           fill
                           sizes="(min-width: 768px) 28rem, 100vw"
                           className="object-cover transition-transform duration-500 ease-cinema group-hover:scale-[1.03]"
+                          fallback={
+                            <span className="absolute inset-0 flex items-center justify-center bg-elevated">
+                              <EclipseMark className="h-9 w-9 text-paper/20" />
+                            </span>
+                          }
                         />
                       </a>
                     ))}

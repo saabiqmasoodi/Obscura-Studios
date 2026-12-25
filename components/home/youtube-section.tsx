@@ -1,8 +1,7 @@
-import Image from "next/image";
-
 import { EclipseMark } from "@/components/brand/eclipse-mark";
 import { YouTubeIcon } from "@/components/brand/youtube-icon";
 import { ActionLink } from "@/components/ui/action-link";
+import { SafeImage } from "@/components/ui/safe-image";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { VideoFacade } from "@/components/youtube/video-facade";
 import { pages } from "@/content/pages";
@@ -42,18 +41,17 @@ export function YouTubeSection({ data }: YouTubeSectionProps) {
           <div className="flex flex-col border border-line bg-surface/40 p-6 md:p-7 lg:col-span-4">
             <div className="flex items-center gap-4">
               <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-line-strong bg-elevated">
-                {channel.avatar ? (
-                  <Image
-                    src={channel.avatar}
-                    alt=""
-                    fill
-                    sizes="56px"
-                    quality={75}
-                    className="object-cover"
-                  />
-                ) : (
-                  <EclipseMark className="absolute inset-0 m-auto h-7 w-7 text-paper/40" />
-                )}
+                <SafeImage
+                  src={channel.avatar}
+                  alt=""
+                  fill
+                  sizes="56px"
+                  quality={75}
+                  className="object-cover"
+                  fallback={
+                    <EclipseMark className="absolute inset-0 m-auto h-7 w-7 text-paper/40" />
+                  }
+                />
               </span>
               <div className="min-w-0">
                 <h3 className="font-display text-lg font-medium text-paper">

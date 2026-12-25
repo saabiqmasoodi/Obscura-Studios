@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
+import { EclipseMark } from "@/components/brand/eclipse-mark";
 import { ActionLink } from "@/components/ui/action-link";
 import { Reveal } from "@/components/ui/reveal";
+import { SafeImage } from "@/components/ui/safe-image";
 import { pages } from "@/content/pages";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/format";
@@ -80,12 +81,17 @@ export default function NewsPage() {
 
               {lead.coverImage ? (
                 <div className="relative mt-7 aspect-[16/9] w-full max-w-3xl overflow-hidden border border-line">
-                  <Image
+                  <SafeImage
                     src={lead.coverImage}
                     alt=""
                     fill
                     sizes="(min-width: 768px) 48rem, 100vw"
                     className="object-cover transition-transform duration-700 ease-cinema group-hover:scale-[1.02]"
+                    fallback={
+                      <span className="absolute inset-0 flex items-center justify-center bg-elevated">
+                        <EclipseMark className="h-10 w-10 text-paper/20" />
+                      </span>
+                    }
                   />
                 </div>
               ) : null}
