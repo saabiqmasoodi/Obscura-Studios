@@ -22,7 +22,7 @@
       "avatar": "https://yt3.googleusercontent.com/fkmVjgED7YGpPd_JArhGhQlT3msR88M9KJWO8ME8JjpRW-j_LEX2fzEsu9UICrgfSFVvJR5Leg=s176-c-k-c0x00ffffff-no-rj"
     },
     "featured": {
-      "id": "gD9-l5ZBbe0",
+      "id": "g1XxLTQGk",
       "title": "NOT TO LOVE — Official Trailer"
     },
     "secondary": {
@@ -36,10 +36,22 @@
     }
   },
   "navigation": [
-    { "label": "Home", "href": "/" },
-    { "label": "Games", "href": "/games" },
-    { "label": "About", "href": "/about" },
-    { "label": "News", "href": "/news" }
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Games",
+      "href": "/games"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "News",
+      "href": "/news"
+    }
   ],
   "contactEmail": null,
   "featuredGameSlug": null
